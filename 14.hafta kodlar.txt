@@ -1,0 +1,74 @@
+FİNAL
+iç içe select
+join
+sum count bölme  işletim sistemleri-deadlock çizimi
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+SELECT      sum(sut_lt) / count(sut_lt)
+from alinan_sut
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+SELECT        sut_id, musteri_kodu, sut_fiyat, sut_lt, sut_tutar, tarih
+FROM            alinan_sut
+where (sut_lt <(SELECT      sum(sut_lt) / count(sut_lt)
+from alinan_sut)
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+SELECT        *
+FROM            alinan_sut
+where (sut_lt <
+(SELECT      avg(sut_lt) from alinan_sut))
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+SELECT        sut_id, musteri_kodu, sut_fiyat, sut_lt, sut_tutar, tarih
+FROM            alinan_sut
+where (sut_lt <
+                      (SELECT      sum(sut_lt) / count(sut_lt) from alinan_sut))
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+SELECT        sut_id, musteri_kodu, sut_fiyat, sut_lt, sut_tutar, tarih
+FROM            alinan_sut
+WHERE        (musteri_kodu = 229)
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+SELECT    musteri_kodu,sum(sut_lt)
+from alinan_sut
+group by musteri_kodu
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+SELECT        musteri_kodu, SUM(sut_lt) AS Expr1
+FROM            alinan_sut
+where musteri_kodu = 229
+GROUP BY musteri_kodu
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+SELECT musteri_kodu, sut_tutar ,urun_tutar
+FROM alinan_sut
+INNER JOIN verilen_urun
+ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu;
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+create procedure ayliksuthesabi(
+@time1 datetime,
+@time2 datetime)
+AS
+BEGIN
+SELECT        SUM(sut_tutar) AS Expr1
+FROM            alinan_sut
+WHERE        (tarih BETWEEN @time1 AND @time2)
+END
+go
+
+
+
+exec ayliksuthesabi '2014-12-01', '2014-12-30'
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
